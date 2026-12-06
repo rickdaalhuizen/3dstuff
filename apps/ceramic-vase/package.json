@@ -1,0 +1,10 @@
+{
+  "name": "@3dstuff/app-ceramic-vase",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@3dstuff/core": "workspace:*",
+    "@3dstuff/shaders": "workspace:*"
+  }
+}
