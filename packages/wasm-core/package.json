@@ -1,0 +1,13 @@
+{
+  "name": "@3dstuff/wasm-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./pkg/wasm_core.js",
+  "types": "./pkg/wasm_core.d.ts",
+  "files": ["pkg"],
+  "scripts": {
+    "build": "wasm-pack build --target web --release",
+    "dev": "wasm-pack build --target web --dev"
+  }
+}

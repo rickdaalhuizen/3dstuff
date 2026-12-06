@@ -1,0 +1,15 @@
+# The shape-file format for bob. Bob has no include: start a script with a copy of this file.
+units("mm")
+
+# rounded(corners): the points of a loop of (x, y) and (x, y, radius) corners, with n straight steps per rounded corner.
+def direction(a, p) = ((a[0]-p[0])/sqrt((a[0]-p[0])**2 + (a[1]-p[1])**2), (a[1]-p[1])/sqrt((a[0]-p[0])**2 + (a[1]-p[1])**2))
+def arc_points(p, u, v, r, n, turn, d) = [(p[0] + (u[0]+v[0])*r/sqrt(1-d*d) + r*cos(atan2(u[0]*turn, -u[1]*turn) + turn*(pi - acos(d))*k/n), p[1] + (u[1]+v[1])*r/sqrt(1-d*d) + r*sin(atan2(u[0]*turn, -u[1]*turn) + turn*(pi - acos(d))*k/n)) for k in range(n+1)]
+def corner_points(p, u, v, n) = [(p[0], p[1])] if len(p) < 3 else arc_points(p, u, v, p[2], n, 1 if u[0]*v[1] < u[1]*v[0] else -1, u[0]*v[0] + u[1]*v[1])
+def rounded(pts, n=8) = [q for i in range(len(pts)) for q in corner_points(pts[i], direction(pts[i-1], pts[i]), direction(pts[(i+1) % len(pts)], pts[i]), n)]
+
+# profile(corners): the same for a revolved profile, where a corner on the axis must be sharp.
+# A def cannot raise an error, so the call to a function that does not exist stops the script.
+def profile(pts, n=8) = rounded(pts, n) if len([p for p in pts if len(p) > 2 and abs(p[0]) < 1e-6]) == 0 else a_corner_on_the_axis_cannot_have_a_radius()
+
+# flare(hole, depth, r): a cutter that widens a hole by r towards both faces of an extrusion, which rounds the hole's edges.
+def flare(hole, depth, r, n=4) = loft([(z, hole | offset2d(r)) for z in [-1, depth+1]] + [(z, hole | offset2d(r - r*sin(radians(90*i/n)))) for i in range(n+1) for z in [r - r*cos(radians(90*i/n)), depth - r + r*cos(radians(90*i/n))]])

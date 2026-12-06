@@ -1,0 +1,15 @@
+{
+  "name": "@3dstuff/app-iittala-teema-mug",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@3dstuff/core": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  },
+  "scripts": {
+    "dev": "vite"
+  }
+}

@@ -1,0 +1,13 @@
+/*
+!/.claude
+!/apps
+!/packages
+!/references
+!/scripts
+!/.gitignore
+!/*.json
+!/*.md
+!/*.ts
+!/*.yaml
+node_modules
+target

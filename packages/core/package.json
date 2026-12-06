@@ -1,0 +1,13 @@
+{
+  "name": "@3dstuff/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@3dstuff/shaders": "workspace:*",
+    "nedo-web-sim": "^0.7.0",
+    "typegpu": "^0.12.12"
+  }
+}

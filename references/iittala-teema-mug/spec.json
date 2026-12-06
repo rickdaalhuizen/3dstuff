@@ -1,0 +1,125 @@
+{
+  "product": "Iittala Teema mug 0.3 L white",
+  "units": "mm",
+  "tolerance": 1,
+  "published": {
+    "diameter": 83,
+    "height": 81,
+    "width_with_handle": 110,
+    "capacity_ml": 300,
+    "weight_g": 254,
+    "material": "vitro_porcelain",
+    "designer": "Kaj Franck",
+    "article_number": "1005484"
+  },
+  "assumed_format": "[value, source, tolerance_mm], null = unknown",
+  "assumed": {
+    "base_outer_diameter": [
+      70.2,
+      "pixel ruler on 1005484_01",
+      1
+    ],
+    "wall_thickness": [
+      3.5,
+      "pixel ruler on 1005484_03 rim, then fitted to capacity",
+      1
+    ],
+    "base_thickness": [
+      4.5,
+      "fitted to capacity",
+      null
+    ],
+    "rim_radius_outer": [
+      2,
+      "pixel ruler on 1005484_01",
+      1
+    ],
+    "rim_radius_inner": [
+      1.2,
+      "chosen",
+      1
+    ],
+    "body_bottom_radius": [
+      2.5,
+      "fitted on 1005484_01",
+      1
+    ],
+    "inner_bottom_radius": [
+      1.5,
+      "chosen",
+      null
+    ],
+    "handle": {
+      "bar_thickness": [
+        5,
+        "pixel ruler on 1005484_01",
+        0.6
+      ],
+      "outer_bottom_z": [
+        15.7,
+        "pixel ruler on 1005484_01",
+        1
+      ],
+      "outer_top_z": [
+        67.7,
+        "pixel ruler on 1005484_01",
+        1
+      ],
+      "extrude_depth": [
+        11,
+        "pixel ruler on 1005484_03, foreshortened view",
+        2.5
+      ],
+      "edge_radius": [
+        1.5,
+        "chosen: 1.5 passes the STEP export",
+        1.5
+      ],
+      "join_radius": [
+        0.5,
+        "chosen",
+        0.5
+      ]
+    }
+  },
+  "shape": {
+    "z0": "bottom of mug",
+    "body": "revolved profile, wider at the rim than at the base",
+    "handle": "loop on +x, joined to body"
+  },
+  "gates": {
+    "bbox": [
+      110,
+      83,
+      81
+    ],
+    "pieces": 1,
+    "through_holes": 1,
+    "min_z": 0,
+    "capacity_ml_within_percent": 5,
+    "photo_check": "1005484_01.jpg",
+    "ortho.jpg": "handle shape matches photos"
+  },
+  "issues": [
+    "1005484_01 reads 82.8 high without perspective: the near rim and base are magnified. With cam_d 1950 it agrees with the published 81",
+    "1005484_01: the mug's axis leans up to 0.9 mm towards the base, so one box difference changes by more than 2 px",
+    "model volume 84.3 cm3 gives about 202 g at an assumed 2.4 g/cm3, published 254: wall or base may be thicker",
+    "handle.extrude_depth is the weakest value: no front or top view",
+    "1005484_03 is an angled group shot: no top or bottom view",
+    "tolerance 1 is chosen: the maker publishes sizes to 1 mm and states no tolerance",
+    "measure first with calipers: handle depth, wall_thickness, base_thickness, base diameter"
+  ],
+  "sources": [
+    "https://www.iittala.com/en-gb/tableware/drinkware/mugs-and-cups/teema-mug-03l-white-1005484"
+  ],
+  "cameras": {
+    "1005484_01.jpg": {
+      "cam_az": 0,
+      "cam_el": 0,
+      "cam_d": 1950,
+      "cam_fov": 4.492,
+      "cam_x": 13.61,
+      "cam_z": 40.5
+    }
+  }
+}
